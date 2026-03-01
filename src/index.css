@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  /* --color-brand-dark: linear-gradient(180deg,
+      #3A36A3 0%,
+      #2E2A7B 50%,
+      #1E1B4B 100%);
+  ; */
+
+  --color-brand-dark: #1e1b4b;
+  --color-brand-muted: #64748b;
+  --color-brand-accent: #d3d8d5;
+  --color-brand-bg: #f8fafc;
+  --color-primary: #1e1b4b;
+  --color-secondary: #4f46e5;
+  --color-accent: #818cf8;
+  --color-main-text: #0f172a;
+  --color-sub-text: #475569;
+}
+
+:root {
+  --primary: #1b4b2b;
+  --primary-hover: #312e81;
+  --bg-main: #c9c9c9;
+  --bg-subtle: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-subtle: rgba(30, 27, 75, 0.1);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Outfit', sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  @apply text-base md:text-lg;
+}
+
+@layer base {
+  h1 {
+    @apply text-4xl sm:text-5xl md:text-7xl lg:text-9xl tracking-tight;
+  }
+
+  h2 {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-7xl tracking-tight;
+  }
+}
+
+.mx-auto {
+  @apply px-6 sm:px-8 md:px-12 lg:px-16;
+}
+
+.glass-morphism {
+  @apply bg-white/10 backdrop-blur-md border border-white/10;
+}
+
+.section-padding {
+  @apply py-20 sm:py-24 md:py-32 lg:py-40;
+}
+
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.scroll-smooth {
+  scroll-behavior: smooth;
+}
+
+/* Holographic Button Effect */
+.holographic-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease-out;
+  z-index: 1;
+}
+
+.holographic-button::before {
+  content: "";
+  position: absolute;
+  top: -150%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(115deg,
+      transparent 20%,
+      rgba(0, 0, 255, 0.322));
+  opacity: 0;
+  transform: rotate(35deg);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.holographic-button:hover {
+  cursor: pointer;
+
+  box-shadow: 0 0 25px rgba(223, 212, 243, 0.5), 0 0 50px rgba(79, 70, 229, 0.3);
+}
+
+.holographic-button:hover::before {
+  opacity: 1;
+  animation: holographic-shimmer 2s infinite linear;
+}
+
+@keyframes holographic-shimmer {
+  0% {
+    top: -150%;
+    left: -50%;
+  }
+
+  100% {
+    top: 50%;
+    left: 50%;
+  }
+}
